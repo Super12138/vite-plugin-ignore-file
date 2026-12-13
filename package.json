@@ -1,0 +1,58 @@
+{
+    "name": "vite-plugin-ignore-file",
+    "version": "1.0.0",
+    "description": "A Vite plugin for ignoring specified files during builds.",
+    "keywords": [
+        "dictionaries",
+        "directory",
+        "file",
+        "folder",
+        "remove",
+        "vite",
+        "vite-plugin",
+        "vite-plugin-remove"
+    ],
+    "homepage": "https://github.com/Super12138/vite-plugin-ignore-file#readme",
+    "bugs": {
+        "url": "https://github.com/Super12138/vite-plugin-ignore-file/issues"
+    },
+    "license": "Apache-2.0",
+    "author": "Super12138",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Super12138/vite-plugin-ignore-file.git"
+    },
+    "files": [
+        "dist"
+    ],
+    "type": "module",
+    "types": "./dist/index.d.mts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.mts",
+            "import": "./dist/index.mjs"
+        },
+        "./package.json": "./package.json"
+    },
+    "scripts": {
+        "build": "tsdown",
+        "dev": "tsdown --watch",
+        "format": "oxfmt",
+        "test": "vitest",
+        "typecheck": "tsc --noEmit",
+        "release": "bumpp",
+        "prepublishOnly": "pnpm run build"
+    },
+    "devDependencies": {
+        "@types/node": "^26.6.12",
+        "bumpp": "^12.3.0",
+        "oxfmt": "^0.82.0",
+        "tsdown": "^0.23.10",
+        "typescript": "6.0.3",
+        "vite": "8.4.2",
+        "vitest": "^5.1.2"
+    },
+    "peerDependencies": {
+        "vite": "^7.0.0 || ^8.0.0"
+    }
+}
