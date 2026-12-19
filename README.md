@@ -1,5 +1,11 @@
 # vite-plugin-ignore-file
 
+<p>
+  <a href="https://www.npmjs.com/package/vite-plugin-ignore-file"><img src="https://img.shields.io/npm/v/vite-plugin-ignore-file" alt="NPM package version"></a>
+  <a href="https://github.com/vitejs/vite/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Super12138/vite-plugin-ignore-file/release.yml
+  " alt="Release build status"></a>
+</p>
+
 A Vite plugin for ignoring specified files or folders during builds.
 
 ## Requirement
