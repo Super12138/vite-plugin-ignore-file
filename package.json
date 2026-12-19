@@ -1,6 +1,6 @@
 {
     "name": "vite-plugin-ignore-file",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "A Vite plugin for ignoring specified files during builds.",
     "keywords": [
         "dictionaries",
@@ -46,10 +46,10 @@
     "devDependencies": {
         "@types/node": "^26.6.12",
         "bumpp": "^12.3.0",
-        "oxfmt": "^0.82.0",
+        "oxfmt": "^0.83.0",
         "tsdown": "^0.23.10",
         "typescript": "6.0.3",
-        "vite": "8.4.2",
+        "vite": "8.4.4",
         "vitest": "^5.1.2"
     },
     "peerDependencies": {
