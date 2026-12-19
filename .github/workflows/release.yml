@@ -3,6 +3,7 @@ name: Release (PR merged)
 on:
   pull_request:
     types: [closed]
+  workflow_dispatch:
 
 # Only run for merged release/* pull requests that originate from THIS repo.
 # The `head.repo.full_name == github.repository` check is essential: it stops a
@@ -59,7 +60,7 @@ jobs:
         run: pnpm run build
 
       - name: Generate changelog
-        run: pnpm dlx changelogithub
+        run: pnpm dlx changelogithub --tag v${{ steps.version.outputs.version }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
