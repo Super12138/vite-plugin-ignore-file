@@ -4,7 +4,7 @@ import { resolve, sep } from "node:path";
 import type { ResolvedConfig } from "vite";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { ignoreFilesPlugin } from "../src";
+import { ignoreFilePlugin } from "../src";
 
 const { existsSyncMock, rmMock } = vi.hoisted(() => ({
     existsSyncMock: vi.fn(),
@@ -29,7 +29,7 @@ vi.mock("node:fs/promises", async (importOriginal) => {
     };
 });
 
-const TAG = "[IgnoreFiles]";
+const TAG = "[IgnoreFilePlugin]";
 const PROJECT_ROOT = resolve("/virtual/project");
 const OUT_DIR = "dist";
 const OUTPUT_ROOT = resolve(PROJECT_ROOT, OUT_DIR);
@@ -47,7 +47,7 @@ function getHandler(hook: unknown) {
 }
 
 function preparePlugin(targetFiles: string[]) {
-    const plugin = ignoreFilesPlugin(...targetFiles);
+    const plugin = ignoreFilePlugin(...targetFiles);
 
     const config = {
         root: PROJECT_ROOT,
@@ -70,7 +70,7 @@ async function runPlugin(targetFiles: string[]) {
     await closeBundle.call(plugin);
 }
 
-describe("ignoreFilesPlugin", () => {
+describe("ignoreFilePlugin", () => {
     beforeEach(() => {
         existsSyncMock.mockReset().mockReturnValue(true);
         rmMock.mockReset().mockResolvedValue(undefined);
@@ -90,13 +90,13 @@ describe("ignoreFilesPlugin", () => {
 
     describe("plugin definition", () => {
         it("should return the correct plugin name", () => {
-            const plugin = ignoreFilesPlugin();
+            const plugin = ignoreFilePlugin();
 
-            expect(plugin.name).toBe("vite-plugin-ignore-files");
+            expect(plugin.name).toBe("vite-plugin-ignore-file");
         });
 
         it("should provide configResolved and closeBundle hooks", () => {
-            const plugin = ignoreFilesPlugin();
+            const plugin = ignoreFilePlugin();
 
             expect(plugin.configResolved).toBeDefined();
             expect(plugin.closeBundle).toBeDefined();
@@ -341,7 +341,7 @@ describe("ignoreFilesPlugin", () => {
         });
 
         it("should handle closeBundle being called before configResolved", async () => {
-            const plugin = ignoreFilesPlugin("app.js");
+            const plugin = ignoreFilePlugin("app.js");
 
             await getHandler(plugin.closeBundle).call(plugin);
 

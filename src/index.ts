@@ -16,17 +16,17 @@ import { type Plugin, type ResolvedConfig } from "vite";
  * ```ts
  * // File
  * export default defineConfig({
- *   plugins: [ignoreFilesPlugin("./icon.png")]
+ *   plugins: [ignoreFilePlugin("./icon.png")]
  * })
  *
  * // Folder
  * export default defineConfig({
- *   plugins: [ignoreFilesPlugin("./assets")]
+ *   plugins: [ignoreFilePlugin("./assets")]
  * })
  *
  * // Mixure
  * export default defineConfig({
- *   plugins: [ignoreFilesPlugin("./assets", "./icon-512.png")]
+ *   plugins: [ignoreFilePlugin("./assets", "./icon-512.png")]
  * })
  * ```
  *
@@ -37,15 +37,15 @@ import { type Plugin, type ResolvedConfig } from "vite";
  * @author guangzan
  * @author Super12138
  */
-export function ignoreFilesPlugin(...targetFiles: string[]): Plugin {
-    const TAG = "[IgnoreFiles]";
+export function ignoreFilePlugin(...targetFiles: string[]): Plugin {
+    const TAG = "[IgnoreFilePlugin]";
 
     let config: ResolvedConfig;
     let outDir: string;
     let rootPath: string;
 
     return {
-        name: "vite-plugin-ignore-files",
+        name: "vite-plugin-ignore-file",
         configResolved(_config) {
             config = _config;
             outDir = config.build.outDir;

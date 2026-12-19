@@ -27,10 +27,10 @@ Add the plugin to `vite.config.js` / `vite.config.ts` and configure it:
 
 ```ts
 import { defineConfig } from "vite";
-import { ignoreFilesPlugin } from "vite-plugin-ignore-file";
+import { ignoreFilePlugin } from "vite-plugin-ignore-file";
 
 export default defineConfig({
-    plugins: [ignoreFilesPlugin()],
+    plugins: [ignoreFilePlugin()],
 });
 ```
 
@@ -44,31 +44,31 @@ export default defineConfig({
 
 ```ts
 import { defineConfig } from "vite";
-import { ignoreFilesPlugin } from "vite-plugin-ignore-file";
+import { ignoreFilePlugin } from "vite-plugin-ignore-file";
 
 export default defineConfig({
     // Ignore a single file
-    plugins: [ignoreFilesPlugin("./icon.png")],
+    plugins: [ignoreFilePlugin("./icon.png")],
 });
 ```
 
 ```ts
 import { defineConfig } from "vite";
-import { ignoreFilesPlugin } from "vite-plugin-ignore-file";
+import { ignoreFilePlugin } from "vite-plugin-ignore-file";
 
 export default defineConfig({
     // Ignore a folder is also supported
-    plugins: [ignoreFilesPlugin("./assets")],
+    plugins: [ignoreFilePlugin("./assets")],
 });
 ```
 
 ```ts
 import { defineConfig } from "vite";
-import { ignoreFilesPlugin } from "vite-plugin-ignore-file";
+import { ignoreFilePlugin } from "vite-plugin-ignore-file";
 
 export default defineConfig({
     // Or ignore multiple files and folders at the same time
-    plugins: [ignoreFilesPlugin("./icon.png", "./assets", "./icon-512.png")],
+    plugins: [ignoreFilePlugin("./icon.png", "./assets", "./icon-512.png")],
 });
 ```
 

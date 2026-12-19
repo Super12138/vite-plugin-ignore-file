@@ -1,0 +1,42 @@
+name: Build
+
+on:
+  push:
+    branches: ["main"]
+    paths-ignore: ["**.md", "LICENSE", ".gitignore"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6.1.1
+        with:
+          version: latest
+
+      - name: Setup Node
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 26
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Build
+        run: pnpm run build && pnpm pack
+
+      - name: Upload artifact
+        if: success() && github.event_name != 'pull_request' && github.repository == 'Super12138/Super-Hash'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: vite-plugin-ignore-file
+          path: |
+            ./dist/*
+            ./vite-plugin-ignore-file-*.tgz
