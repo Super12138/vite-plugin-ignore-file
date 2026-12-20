@@ -16,9 +16,11 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository &&
       startsWith(github.event.pull_request.head.ref, 'release/')
     runs-on: ubuntu-latest
+    environment: ignore-file-plugin-npm
     permissions:
       contents: write # create the tag, release, and read the repo
       id-token: write # npm OIDC trusted publishing
+
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -65,4 +67,4 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Publish to npm
-        run: pnpm publish --no-git-checks
+        run: pnpm publish
